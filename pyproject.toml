@@ -1,0 +1,13 @@
+[project]
+name = "infy-top100"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Manumanu1234", email = "manumanuvkm123@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
