@@ -1,6 +1,5 @@
 
 import pygame
-import sys
 
 
 pygame.init()
@@ -192,6 +191,7 @@ def draw_restart_button():
 def main():
 
     import logic
+    import min_max
 
     clock = pygame.time.Clock()
     running = True
@@ -210,8 +210,11 @@ def main():
                     if restart_button.collidepoint(event.pos):
                         logic.restart_game()
 
-                    else:
-                        logic.handle_click(event.pos)
+                    elif 30 <= event.pos[0] < 570 and 80 <= event.pos[1] < 620:
+                        col = (event.pos[0] - 30) // CELL_SIZE
+                        row = (event.pos[1] - 80) // CELL_SIZE
+                        if logic.play_move(row, col) and not logic.game_over:
+                            min_max.computer_move()
 
             elif event.type == pygame.KEYDOWN:
 
@@ -230,5 +233,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.modules["ui"] = sys.modules[__name__]
     main()
